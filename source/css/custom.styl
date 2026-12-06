@@ -1,0 +1,44 @@
+:root
+  --yzc-accent: #11664e
+
+[data-theme='dark']
+  --yzc-accent: #8cd7b5
+
+#body-wrap
+  background-color: #f7f8f5
+
+[data-theme='dark'] #body-wrap
+  background-color: #151a18
+
+#page-header.full_page
+  background-position: center 46%
+  background-attachment: scroll
+  background-color: #1d2d26
+
+  &:before
+    background: rgba(13, 24, 20, .63)
+
+#site-title
+  letter-spacing: 0
+  font-weight: 700
+
+#recent-posts .recent-post-item,
+#aside-content .card-widget,
+#post,
+#page,
+#archive
+  border-radius: 7px
+
+#article-container h2
+  border-left: 3px solid var(--yzc-accent)
+  padding-left: 0.65rem
+
+#article-container a
+  color: var(--yzc-accent)
+
+#article-container .headerlink
+  color: inherit
+
+@media (max-width: 767px)
+  #page-header.full_page
+    height: 260px

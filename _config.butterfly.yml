@@ -1,8 +1,12 @@
 menu:
-  首页: / || fas fa-home
-  归档: /archives/ || fas fa-archive
-  项目: /projects/ || fas fa-code
-  关于: /about/ || fas fa-user
+  首页: /
+  归档: /archives/
+  项目: /projects/
+  关于: /about/
+
+nav:
+  logo: /img/favicon.svg
+  display_post_title: false
 
 social:
   fab fa-github: https://github.com/danhojeongmi822-bot || GitHub
@@ -16,8 +20,7 @@ avatar:
 disable_top_img: false
 default_top_img: false
 index_img: /img/circuit-board.jpg
-index_top_img_height: 340px
-index_site_info_top: 39%
+index_top_img_height: 358px
 cover:
   index_enable: false
   aside_enable: false
@@ -25,14 +28,14 @@ cover:
 
 theme_color:
   enable: true
-  main: "#11664e"
-  paginator: "#11664e"
-  button_hover: "#0d513f"
-  text_selection: "#11664e"
-  link_color: "#11664e"
-  toc_color: "#11664e"
-  meta_theme_color_light: "#f7f8f5"
-  meta_theme_color_dark: "#151a18"
+  main: "#a13f29"
+  paginator: "#a13f29"
+  button_hover: "#7e301e"
+  text_selection: "#a13f29"
+  link_color: "#a13f29"
+  toc_color: "#a13f29"
+  meta_theme_color_light: "#fafaf9"
+  meta_theme_color_dark: "#181c20"
 
 subtitle:
   enable: true
@@ -69,8 +72,8 @@ post_meta:
     date_type: created
     date_format: date
     categories: true
-    tags: true
-    label: true
+    tags: false
+    label: false
   post:
     position: left
     date_type: both
@@ -89,15 +92,13 @@ footer:
 
 aside:
   enable: true
+  mobile: false
   position: right
   card_author:
     enable: true
     description: 嵌入式与 FPGA 方向的学习者、实践者
     button:
-      enable: true
-      icon: fab fa-github
-      text: GitHub
-      link: https://github.com/danhojeongmi822-bot
+      enable: false
   card_announcement:
     enable: false
   card_recent_post:
@@ -139,3 +140,4 @@ share:
   use: false
 
 lightbox: false
+enter_transitions: false

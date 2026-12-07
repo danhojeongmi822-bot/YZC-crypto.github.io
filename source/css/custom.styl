@@ -1,44 +1,408 @@
 :root
-  --yzc-accent: #11664e
+  --journal-bg: #fafaf9
+  --journal-surface: #fff
+  --journal-ink: #202428
+  --journal-muted: #555f67
+  --journal-line: #dfe2e3
+  --journal-accent: #a13f29
+  --journal-hover: #f1f2ef
+  --journal-width: 1136px
 
 [data-theme='dark']
-  --yzc-accent: #8cd7b5
+  --journal-bg: #181c20
+  --journal-surface: #1e2328
+  --journal-ink: #edf0f2
+  --journal-muted: #b1bac2
+  --journal-line: #3b444c
+  --journal-accent: #ffad95
+  --journal-hover: #283139
 
 #body-wrap
-  background-color: #f7f8f5
+  background-color: var(--journal-bg)
+  color: var(--journal-ink)
 
-[data-theme='dark'] #body-wrap
-  background-color: #151a18
+:focus-visible
+  outline: 2px solid var(--journal-accent)
+  outline-offset: 3px
+
+#page-header
+  &.not-top-img
+    height: 63px
+    margin-bottom: 0
+
+  #nav
+    height: 63px
+    padding: 0 unquote('max(24px, calc((100% - var(--journal-width)) / 2))')
+    background: var(--journal-surface)
+    border-bottom: 1px solid var(--journal-line)
+    box-shadow: none
+    font-size: 16px
+    backdrop-filter: none
+
+    a, span.site-page, .site-name
+      color: var(--journal-ink)
+      text-shadow: none
+
+    a:hover, span.site-page:hover
+      color: var(--journal-accent)
+
+    #blog-info .site-icon
+      width: 30px
+      height: 30px
+      margin-right: 9px
+
+    .site-page
+      font-size: 14px
+
+    .menus_item
+      padding-left: 24px
+
+    #search-button
+      padding-left: 16px
+
+    #toggle-menu
+      padding-left: 8px
+
+    #search-button .site-page,
+    #toggle-menu .site-page
+      display: inline-flex
+      align-items: center
+      justify-content: center
+      min-width: 36px
+      min-height: 36px
+      padding: 0
+      gap: 4px
 
 #page-header.full_page
-  background-position: center 46%
+  background-position: center 48%
   background-attachment: scroll
-  background-color: #1d2d26
+  background-color: #162722
 
   &:before
-    background: rgba(13, 24, 20, .63)
+    inset: 63px 0 0
+    width: auto
+    height: auto
+    background: rgba(11, 21, 21, .56)
 
-#site-title
-  letter-spacing: 0
-  font-weight: 700
+  #site-info
+    position: absolute
+    inset: 63px 0 0
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: flex-start
+    width: unquote('min(var(--journal-width), calc(100% - 48px))')
+    margin: 0 auto
+    padding: 0
 
-#recent-posts .recent-post-item,
-#aside-content .card-widget,
-#post,
-#page,
-#archive
-  border-radius: 7px
+  #site-title
+    display: block
+    margin: 0
+    color: #fff
+    font-size: 48px
+    font-weight: 750
+    line-height: 1.18
+    letter-spacing: 0
+    text-align: left
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .35)
 
-#article-container h2
-  border-left: 3px solid var(--yzc-accent)
-  padding-left: 0.65rem
+  #site-subtitle
+    margin-top: 15px
+    color: #f0f2eb
+    font-size: 16px
+    text-align: left
 
-#article-container a
-  color: var(--yzc-accent)
+  #site_social_icons
+    display: flex
+    gap: 10px
+    margin: 17px 0 0
 
-#article-container .headerlink
-  color: inherit
+    .social-icon
+      display: grid
+      place-items: center
+      margin: 0
+      width: 36px
+      height: 36px
+      border: 1px solid rgba(255, 255, 255, .45)
+      border-radius: 6px
+      color: #fff
+      font-size: 15px
+
+      &:hover, &:focus-visible
+        background: #fff
+        color: #202428
+        outline-color: #fff
+
+  #scroll-down
+    display: none
+
+#content-inner.layout
+  width: unquote('min(var(--journal-width), calc(100% - 48px))')
+  max-width: none
+  padding: 36px 0 56px
+  column-gap: 48px
+
+  > div:first-child
+    min-width: 0
+    flex: 1 1 0
+
+  > div:first-child:not(.nc)
+    padding: 0
+    background: none
+    box-shadow: none
+    border-radius: 0
+
+  &.hide-aside
+    max-width: 840px
+
+#recent-posts
+  &:before
+    content: '最新文章'
+    display: block
+    padding-bottom: 11px
+    border-bottom: 2px solid var(--journal-ink)
+    color: var(--journal-ink)
+    font-size: 19px
+    font-weight: 700
+    line-height: 1.4
+
+  .recent-post-item
+    display: block
+    height: auto
+    overflow: visible
+    margin: 0
+    border-bottom: 1px solid var(--journal-line)
+    border-radius: 0
+    background: transparent
+    box-shadow: none
+
+    > .recent-post-info.no-cover
+      display: grid
+      gap: 7px
+      padding: 22px 0 23px
+
+      > .article-title
+        display: block
+        width: fit-content
+        max-width: 100%
+        color: var(--journal-ink)
+        font-size: 22px
+        font-weight: 650
+        line-height: 1.4
+        overflow-wrap: anywhere
+
+        &:hover
+          color: var(--journal-accent)
+          text-decoration: underline
+          text-underline-offset: 4px
+
+      > .article-meta-wrap
+        display: flex
+        flex-wrap: wrap
+        gap: 6px 14px
+        order: -1
+        margin: 0
+        color: var(--journal-muted)
+        line-height: 1.5
+        font-size: 13px
+
+        a
+          color: var(--journal-accent)
+
+        i, .article-meta-separator
+          display: none
+
+        time
+          font-family: 'Cascadia Mono', Consolas, monospace
+
+      > .content
+        display: block
+        color: var(--journal-muted)
+        font-size: 15px
+        line-height: 1.75
+
+#aside-content
+  flex: 0 0 243px
+  width: 243px
+  padding: 0 0 0 21px
+  border-left: 1px solid var(--journal-line)
+
+  .card-widget
+    margin-bottom: 0
+    padding: 17px 0
+    background: transparent
+    box-shadow: none
+    border-radius: 0
+    border-bottom: 1px solid var(--journal-line)
+
+  .card-info
+    padding-top: 0
+    text-align: left
+
+    .avatar-img
+      width: 46px
+      height: 46px
+      margin: 0 0 6px
+      border-radius: 8px
+
+    .author-info-name
+      font-size: 19px
+      font-weight: 700
+
+    .author-info-description
+      margin: 1px 0 0
+      color: var(--journal-muted)
+      line-height: 1.6
+
+    .site-data
+      margin: 14px 0 4px
+
+    .card-info-social-icons
+      display: flex
+      gap: 4px
+      margin: 4px 0 0
+
+      .social-icon
+        display: grid
+        place-items: center
+        margin: 0
+        width: 32px
+        height: 32px
+        color: var(--journal-muted)
+        font-size: 16px
+
+        &:hover
+          color: var(--journal-accent)
+
+        i:hover
+          transform: none
+
+  .item-headline
+    font-size: 15px
+    font-weight: 700
+
+    i
+      color: var(--journal-accent)
+
+  .card-tag-cloud
+    display: flex
+    flex-wrap: wrap
+    gap: 3px 8px
+
+    a
+      padding: 0
+      color: var(--journal-muted) !important
+      font-size: 13px !important
+      line-height: 2
+
+      &:hover
+        color: var(--journal-accent) !important
+        text-decoration: underline
+
+#page .page-title,
+#post > #post-info .post-title
+  margin: 0 0 16px
+  padding: 0
+  border: 0
+  color: var(--journal-ink)
+  font-size: 34px
+  font-weight: 750
+  line-height: 1.25
+  overflow-wrap: anywhere
+
+#post > #post-info
+  padding-bottom: 20px
+  border-bottom: 1px solid var(--journal-line)
+
+  #post-meta, #post-meta a
+    color: var(--journal-muted)
+
+#article-container
+  max-width: 74ch
+  color: var(--journal-ink)
+  font-size: 16px
+  line-height: 1.85
+
+  h2
+    padding-top: 16px
+    border-top: 1px solid var(--journal-line)
+
+  a:not(.headerlink)
+    color: var(--journal-accent)
+    text-decoration: underline
+    text-underline-offset: 3px
+
+.article-sort-title
+  color: var(--journal-ink)
+
+#footer
+  background: var(--journal-bg)
+  border-top: 1px solid var(--journal-line)
+
+  .footer-other
+    padding: 18px 24px
+    color: var(--journal-muted)
+    font-size: 13px
+
+    .framework-info
+      display: inline-block
+      margin-left: 10px
+
+  a
+    color: var(--journal-muted)
+
+    &:hover
+      color: var(--journal-accent)
+
+@media (max-width: 900px)
+  #content-inner.layout > div:first-child
+    flex: 0 1 auto
+
+  #aside-content
+    flex: 0 1 auto
+    width: 100%
+    margin-top: 26px
+    padding: 0
+    border-left: 0
 
 @media (max-width: 767px)
+  #page-header #nav
+    padding: 0 16px
+
   #page-header.full_page
-    height: 260px
+    height: 287px
+
+    #site-info
+      width: calc(100% - 36px)
+
+    #site-title
+      font-size: 34px
+
+    #site-subtitle
+      margin-top: 9px
+
+    #site_social_icons
+      margin-top: 14px
+
+  #content-inner.layout
+    width: calc(100% - 36px)
+    padding: 26px 0 38px
+
+  #recent-posts .recent-post-item > .recent-post-info.no-cover
+    padding: 17px 0 19px
+
+    > .article-title
+      font-size: 19px
+
+  #aside-content:not(:has(#card-toc))
+    display: none
+
+  #page .page-title,
+  #post > #post-info .post-title
+    font-size: 27px
+
+@media (prefers-reduced-motion: reduce)
+  #page-header,
+  #page-header #nav,
+  #recent-posts .article-title
+    transition: none
